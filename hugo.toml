@@ -1,0 +1,15 @@
+baseURL = 'http://localhost:1313/'
+locale = 'ru-ru'
+title = 'Lavender Luo Lair'
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.highlight]
+noClasses = false          # ← ключевой момент: использовать CSS-классы
+style = "monokai"          # любой из ~60 встроенных стилей (нужен только для генерации CSS)
+lineNos = false            # номера строк
+lineNumbersInTable = false # номера в отдельной таблице или инлайн
+tabWidth = 4
+guessSyntax = true         # автоопределение языка, если в ``` не указан
+wrapperClass = "highlight" # класс внешнего <div>

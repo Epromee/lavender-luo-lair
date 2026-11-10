@@ -1,0 +1,54 @@
+
+{{ define "main" }}
+
+<main class="articles-list">
+    <h1>Русские посты <span title="Наш слон!">🇷🇺🐘</span></h1>
+    
+    <div class="articles-box">
+        <ul class="articles-list">
+            {{ range .Pages.ByDate.Reverse }}
+                <li class="article-preview">
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">
+                        {{ .Date.Format "02.01.2006" }}
+                    </time>
+                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                </li>
+            {{ end }}
+        </ul>
+    </div>
+    <!-- TODO:  переделать нормально -->
+    <!-- это было навайбкожено как пример работы с hugo,
+     но я предпочитаю личный сайт писать руками, как деды -->
+    <!-- <div class="article-preview">
+        damn
+        <h2>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h2>
+
+        {{ with .Description }}
+            <p class="article-description">{{ . }}</p>
+        {{ end }}
+
+        <div class="article-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">
+                {{ .Date.Format "02.01.2006" }}
+            </time>
+
+            {{ if ne .Lastmod .Date }}
+                <span>
+                    · Обновлено {{ .Lastmod.Format "02.01.2006" }}
+                </span>
+            {{ end }}
+        </div>
+
+        {{ with .Params.tags }}
+            <div class="article-tags">
+                {{ range . }}
+                    <span class="article-tag">{{ . }}</span>
+                {{ end }}
+            </div>
+        {{ end }}
+    </div> -->
+</main>
+
+{{ end }}

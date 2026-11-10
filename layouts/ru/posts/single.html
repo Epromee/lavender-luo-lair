@@ -1,0 +1,44 @@
+{{ define "main" }}
+
+<article>
+    <header class="article-header">
+        <h1>{{ .Title }}</h1>
+
+        <p>
+            Опубликовано:
+            <time datetime="{{ .Date.Format "2006-01-02" }}">
+                {{ .Date.Format "02.01.2006" }}
+            </time>
+        </p>
+
+        {{ if ne .Lastmod .Date }}
+            <p>
+                Обновлено:
+                <time datetime="{{ .Lastmod.Format "2006-01-02" }}">
+                    {{ .Lastmod.Format "02.01.2006" }}
+                </time>
+            </p>
+        {{ end }}
+
+        {{ with .Params.epigraph }}
+            <blockquote>
+                {{ . }}
+            </blockquote>
+        {{ end }}
+
+        {{ with .Params.tags }}
+            <p>
+                Теги:
+                {{ range . }}
+                    <span>{{ . }}</span>
+                {{ end }}
+            </p>
+        {{ end }}
+    </header>
+
+    <div class="article-content">
+        {{ .Content }}
+    </div>
+</article>
+
+{{ end }}

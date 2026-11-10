@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>
+        {{ if .IsHome }}
+            {{ site.Title }}
+        {{ else }}
+            {{ .Title }} — {{ site.Title }}
+        {{ end }}
+    </title>
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+
+    <link rel="stylesheet" href="/css/chroma.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- KaTeX: оформление формул -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+
+    <!-- шрифты (sorry for downloading the redundant shit over your network; I'll try to deal with it somehow) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Ma+Shan+Zheng&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="wrapper">
+        <div class="inner-wrapper">
+
+            <header class="global-header">
+                <div class="header-logo">
+                    <span class="luo">罗</span>
+                    <span class="lair">lair</span>
+                </div>
+                <nav class="global-nav">
+                    <a class="global-nav-button" href="/">main</a>
+                    <a class="global-nav-button" href="/ru/posts/">ru посты</a>
+                    <a class="global-nav-button" href="/en/posts/">en posts</a>
+                </nav>
+            </header>
+            
+            {{ block "main" . }}{{ end }}
+            
+        </div>
+
+        <footer class="global-footer">
+            <div class="footer-credos">
+                © Egor Promyshlennikov, 2026
+            </div>
+            <div class="footer-credos-alt">
+                In Russia, Lavender Raf drinks YOU! :3
+            </div>
+        </footer>
+    </div>
+
+    <!-- The loading of KaTeX is deferred to speed up page rendering -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+
+    <!-- To automatically render math in text elements, include the auto-render extension: -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+
+    <script defer>
+        document.addEventListener("DOMContentLoaded", function () {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false },
+                    { left: "\\(", right: "\\)", display: false },
+                    { left: "\\[", right: "\\]", display: true }
+                ],
+                throwOnError: false
+            });
+        });
+    </script>
+</body>
+</html>

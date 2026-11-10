@@ -1,0 +1,25 @@
+
+{{ define "main" }}
+
+
+<main class="articles-list">
+    <h1>
+        English posts
+        <span title="'No no I am from England, America!!!'">🏴󠁧󠁢󠁥󠁮󠁧󠁿🇺🇸</span>
+    </h1>
+    
+    <div class="articles-box">
+        <ul class="articles-list">
+            {{ range .Pages.ByDate.Reverse }}
+                <li class="article-preview">
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">
+                        {{ .Date.Format "02.01.2006" }}
+                    </time>
+                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                </li>
+            {{ end }}
+        </ul>
+    </div>
+</main>
+
+{{ end }}

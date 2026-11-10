@@ -1,0 +1,24 @@
+{{ define "main" }}
+
+<main class="articles-list">
+    <h1>{{ .Title }}</h1>
+
+    {{ with .Content }}{{ . }}{{ end }}
+
+    <div class="articles-box">
+        <ul class="articles-list">
+            {{ range .Pages.ByDate.Reverse }}
+                <li class="article-preview">
+                    {{ if not .Date.IsZero }}
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">
+                            {{ .Date.Format "02.01.2006" }}
+                        </time>
+                    {{ end }}
+                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                </li>
+            {{ end }}
+        </ul>
+    </div>
+</main>
+
+{{ end }}
