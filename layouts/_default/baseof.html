@@ -13,10 +13,10 @@
         {{ end }}
     </title>
 
-    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
 
-    <link rel="stylesheet" href="/css/chroma.css">
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="{{ "css/chroma.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
 
     <!-- KaTeX: оформление формул -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
@@ -36,9 +36,9 @@
                     <span class="lair">lair</span>
                 </div>
                 <nav class="global-nav">
-                    <a class="global-nav-button" href="/">main</a>
-                    <a class="global-nav-button" href="/ru/posts/">ru посты</a>
-                    <a class="global-nav-button" href="/en/posts/">en posts</a>
+                    <a class="global-nav-button" href="{{ site.Home.RelPermalink }}">main</a>
+                    <a class="global-nav-button" href="{{ "ru/posts/" | relURL }}">ru посты</a>
+                    <a class="global-nav-button" href="{{ "en/posts/" | relURL }}">en posts</a>
                 </nav>
             </header>
             
