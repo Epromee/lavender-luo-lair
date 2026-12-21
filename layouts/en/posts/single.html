@@ -5,7 +5,7 @@
         <h1>{{ .Title }}</h1>
 
         <p>
-            Опубликовано:
+            Published:
             <time datetime="{{ .Date.Format "2006-01-02" }}">
                 {{ .Date.Format "02.01.2006" }}
             </time>
@@ -13,7 +13,7 @@
 
         {{ if ne .Lastmod .Date }}
             <p>
-                Обновлено:
+                Updated:
                 <time datetime="{{ .Lastmod.Format "2006-01-02" }}">
                     {{ .Lastmod.Format "02.01.2006" }}
                 </time>
@@ -28,7 +28,7 @@
 
         {{ with .Params.tags }}
             <p>
-                Теги:
+                Tags:
                 {{ range . }}
                     <span>{{ . }}</span>
                 {{ end }}
