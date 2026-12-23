@@ -294,6 +294,17 @@ ul, ol {
     padding-inline-start: 1.75rem;
 }
 
+li {
+    padding-inline-start: 0.25rem;
+    margin-block-end: var(--small-margin-block-end);
+    text-align: justify;
+    text-align-last: start;
+
+    font-size: var(--p-font-size);
+    font-size: var(--p-font-size);
+    line-height: var(--p-line-height);
+}
+
 ul {
     list-style: disc;
 }
@@ -308,12 +319,12 @@ ul:not(:is(ol, ul) ol, :is(ol, ul) ul) {
     margin-block-end: var(--body-margin-block-end);
 }
 
-li {
+/* li {
     padding-inline-start: 0.25rem;
     margin-block-end: var(--small-margin-block-end);
     text-align: justify;
     text-align-last: start;
-}
+} */
 
 li::marker {
     color: var(--direct-relaxed-color);
@@ -504,8 +515,33 @@ time {
 }
 
 
+/* favz list */
 
+.favz-list { 
+    list-style: none;
+    padding-inline-start: 0;
+}
 
+.favz-list li {
+    padding-inline-start: 0;
 
+}
+
+.favz-list img {
+    display: inline;
+    width: var(--p-font-size);
+    height: var(--p-font-size);
+    margin-inline-end: 0.25rem;
+    background-color: white;
+}
+
+.favz-list a {
+    font-family: var(--font-code);
+}
+
+.explain {
+    font-size: var(--p-font-size);
+    font-style: italic;
+}
 
 
