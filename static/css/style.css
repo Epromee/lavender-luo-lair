@@ -213,6 +213,8 @@ p:has(> img), p:has(> a > img) {
 
 pre {
     padding: var(--micropadding);
+    overflow-wrap: normal;
+    overflow-x: scroll;
 }
 
 pre, table {
