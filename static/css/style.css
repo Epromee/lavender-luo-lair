@@ -546,4 +546,7 @@ time {
     font-style: italic;
 }
 
-
+.unseen {
+    color: red;
+    display: none;
+}
