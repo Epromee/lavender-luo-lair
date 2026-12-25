@@ -1,26 +1,71 @@
----
-title: decode-my-shit
----
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>decode-my-shit</title>
+    <title>Decode my shit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --box-desired-size-x: 400px;
+            --box-desired-size-y: 300px;
+
+            --box-required-size-x: calc(
+                100vw / max(1, round(down, 100vw / var(--box-desired-size-x)))
+            );
+            
+            --box-required-size-y: calc(
+                100vh / max(1, round(down, 100vh / var(--box-desired-size-y)))
+            );
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            /* gap: 16px;
+            padding: 20px; */
+        }
+
+        .box {
+            width: var(--box-required-size-x);
+            height: var(--box-required-size-y);
+            /* height: 100px;
+            flex: 0 0 100px; */
+        }
+    </style>
 </head>
 <body>
-    <h1>decode-my-shit</h1>
-    <p>Навайбкоженная заготовка под одну микротулзу</p>
 
-    <div id="app"></div>
+    <div class="container">
+        <div class="box" style="background: red;"></div>
+        <div class="box" style="background: green;"></div>
+        <div class="box" style="background: blue;"></div>
+        <div class="box" style="background: orange;"></div>
+        <div class="box" style="background: purple;"></div>
+        <div class="box" style="background: yellow;"></div>
+        <div class="box" style="background: cyan;"></div>
+        <div class="box" style="background: magenta;"></div>
+        <div class="box" style="background: lime;"></div>
+        <div class="box" style="background: pink;"></div>
+        <div class="box" style="background: brown;"></div>
+        <div class="box" style="background: teal;"></div>
+        <div class="box" style="background: navy;"></div>
+        <div class="box" style="background: gold;"></div>
+        <div class="box" style="background: coral;"></div>
+        <div class="box" style="background: crimson;"></div>
+        <div class="box" style="background: turquoise;"></div>
+        <div class="box" style="background: violet;"></div>
+        <div class="box" style="background: salmon;"></div>
+        <div class="box" style="background: olive;"></div>
+    </div>
 
     <script>
-        (function () {
-            const app = document.getElementById("app");
-            if (app) {
-                app.textContent = "TODO: тут будет твой инструмент";
-            }
-        })();
+        console.log("hello world");
     </script>
+
 </body>
 </html>
