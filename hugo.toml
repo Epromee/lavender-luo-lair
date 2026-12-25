@@ -2,6 +2,9 @@ baseURL = 'http://localhost:1313/'
 locale = 'ru-ru'
 title = 'Lavender Luo Lair'
 
+[security]
+allowContent = ['! ^text/org$']
+
 [markup.goldmark.renderer]
 unsafe = true
 
