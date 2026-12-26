@@ -121,7 +121,7 @@ const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 const random = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-const good = (s) => console.log(`[INFO] ${s}`);
+const good = (s) => console.info(`[INFO] ${s}`);
 const bad = (s) => console.warn(`[INFO BUT YELLOW] ${s}`);
 const ugly = (s) => console.error(`[FATAL ERROR] ${s}`);
 
@@ -132,7 +132,7 @@ async function main() {
         const str = easterActions[random(0, easterActions.length - 1)];
         const sender = senders[random(0, senders.length - 1)];
         sender(str);
-        const delay = random(1000, 10000);
+        const delay = random(1000, 20000);
         await sleep(delay);
     }
 }
