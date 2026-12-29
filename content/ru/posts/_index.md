@@ -1,4 +1,4 @@
 ---
-title: "Статьи"
-description: "Статьи на русском / Russian articles"
+title: "Посты"
+description: "Посты на русском"
 ---

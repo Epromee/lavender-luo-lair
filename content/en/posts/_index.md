@@ -1,4 +1,4 @@
 ---
-title: "Articles"
-description: "Статьи на английском / English articles"
+title: "Posts"
+description: "English posts"
 ---
